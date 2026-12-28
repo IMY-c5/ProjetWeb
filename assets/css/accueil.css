@@ -1,0 +1,131 @@
+/* 1. Bannière -------------------------------------------- */
+.hero-accueil {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 430px;
+    padding: 4rem 7%;
+    color: var(--blanc);
+    /* --hero-img est défini en PHP seulement si la photo existe */
+    --hero-voile: linear-gradient(90deg, rgba(24, 35, 51, .8) 0%, rgba(24, 35, 51, .25) 75%);
+background-image: var(--hero-voile), linear-gradient(135deg, var(--navy-clair), var(--navy));
+}
+.hero-accueil h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+.hero-accueil p { max-width: 36ch; margin-bottom: .75rem; font-size: clamp(1.1rem, 2.4vw, 1.5rem); }
+
+/* 2. Sections -------------------------------------------- */
+.section-contenu { padding: 3.5rem 5%; text-align: center; }
+.section-contenu--gris { background: var(--gris); }
+.section-contenu h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.section-contenu__intro { margin-top: .75rem; color: var(--texte-discret); }
+
+/* 3. Abonnements ----------------------------------------- */
+.plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 2.5rem auto 0;
+}
+.plan {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    padding: 1.75rem 1.5rem;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+}
+.plan h3 { font-family: var(--police-texte); font-size: 1.15rem; font-weight: 500; }
+.plan__prix { font-size: 2.25rem; font-weight: 700; color: var(--orange); }
+.plan__duree { font-weight: 500; }
+.plan__detail { color: var(--texte-discret); font-size: .95rem; }
+.plan .btn { margin-top: auto; }
+.plan__detail:last-of-type { margin-bottom: 1rem; }
+.plan--featured { border: 2px solid var(--orange); }
+
+/* 4. Coachs ---------------------------------------------- */
+.coachs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 2.5rem auto 0;
+    list-style: none;
+}
+.coach img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--rayon);
+    background: var(--gris);
+}
+.coach__nom { margin: .75rem 0 .5rem; font-weight: 600; }
+
+.badge {
+    display: inline-block;
+    padding: .2rem 1.25rem;
+    border-radius: 999px;
+    background: var(--navy-clair);
+    color: var(--blanc);
+    font-size: .85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge--yoga { background: #4ade80; color: var(--navy); }
+.badge--musculation { background: #f5b400; color: var(--navy); }
+.badge--cardio { background: #4f6fa8; color: var(--blanc); }
+
+/* 5. Prochains cours ------------------------------------- */
+.filtres { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; }
+.filtre {
+    padding: .5rem 1.25rem;
+    border: 2px solid var(--navy);
+    border-radius: 999px;
+    background: var(--blanc);
+    color: var(--navy);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.filtre:hover { background: var(--bordure); }
+.filtre.is-active { background: var(--navy); color: var(--blanc); }
+.filtres__compteur { margin-top: .75rem; font-size: .9rem; color: var(--texte-discret); }
+
+.table-scroll { margin-top: 1rem; overflow-x: auto; }
+.table-cours {
+    width: 100%;
+    max-width: 900px;
+    margin-inline: auto;
+    border-collapse: collapse;
+    background: var(--blanc);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: left;
+}
+.table-cours th { padding: .9rem 1rem; background: var(--navy); color: var(--blanc); }
+.table-cours td { padding: .9rem 1rem; border-bottom: 1px solid var(--bordure); }
+.table-cours tbody tr:hover { background: #fff3ea; }
+
+.etiquette {
+    display: inline-block;
+    margin-left: .5rem;
+    padding: .1rem .6rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+}
+.etiquette--complet { background: #fee2e2; color: #991b1b; }
+
+/* 6. Responsive ------------------------------------------ */
+@media (max-width: 900px) {
+    .plans, .coachs { grid-template-columns: 1fr; max-width: 420px; }
+    .coach img { max-width: 300px; margin-inline: auto; }
+}
+@media (max-width: 600px) {
+    .hero-accueil { min-height: 340px; padding: 3rem 6%; }
+    .section-contenu { padding: 2.5rem 4%; }
+    .table-cours { min-width: 560px; }
+}

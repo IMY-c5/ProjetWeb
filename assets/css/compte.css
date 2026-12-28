@@ -1,0 +1,71 @@
+/* =========================================================
+   FITZONE : connexion et création de compte
+   1. Mise en page  2. Carte  3. Formulaire  4. Responsive
+   ========================================================= */
+
+/* 1. Mise en page ---------------------------------------- */
+.page-compte {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 4%;
+    background: var(--gris);
+    min-height: calc(100vh - 72px);
+}
+
+/* 2. Carte ----------------------------------------------- */
+.carte-compte {
+    width: 100%;
+    max-width: 440px;
+    align-self: start;
+    padding: 2.25rem;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+}
+.carte-compte h1 { font-size: clamp(1.6rem, 3vw, 2rem); }
+.carte-compte__intro {
+    margin: .4rem 0 1.5rem;
+    color: var(--texte-discret);
+}
+.carte-compte .alerte { margin-bottom: 1.25rem; }
+.carte-compte__pied {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--bordure);
+    font-size: .95rem;
+    color: var(--texte-discret);
+}
+.carte-compte__pied a { font-weight: 600; color: var(--navy); }
+
+/* 3. Formulaire ------------------------------------------ */
+.formulaire-compte { display: grid; gap: 1.1rem; }
+
+.champ-compte label { display: block; margin-bottom: .3rem; font-weight: 600; font-size: .95rem; }
+.champ-compte input {
+    width: 100%;
+    padding: .7rem .8rem;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+    background: var(--blanc);
+    color: var(--texte);
+    font: inherit;
+}
+.champ-compte input:focus-visible { outline: 3px solid var(--orange); outline-offset: 1px; }
+.champ-compte--erreur input { border: 2px solid #dc2626; }
+.champ-compte__erreur { margin-top: .3rem; font-size: .88rem; font-weight: 600; color: #b91c1c; }
+.champ-compte__aide { margin-top: .3rem; font-size: .85rem; color: var(--texte-discret); }
+.champ-compte__option { font-weight: 400; color: var(--texte-discret); }
+
+.formulaire-compte .btn {
+    margin-top: .4rem;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* 4. Responsive ------------------------------------------ */
+@media (max-width: 600px) {
+    .page-compte { padding: 1.75rem 4%; }
+    .carte-compte { padding: 1.5rem; }
+}

@@ -1,0 +1,101 @@
+/* =========================================================
+   FITZONE : styles de la page Planning
+   1. En-tête  2. Outils  3. Jours et cartes  4. États
+   5. Mes réservations  6. Responsive
+   ========================================================= */
+
+/* 1. En-tête --------------------------------------------- */
+.planning-entete { padding: 3rem 5% 1.5rem; background: var(--gris); text-align: center; }
+.planning-entete h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.planning-entete__semaine { margin-top: .5rem; color: var(--texte-discret); }
+
+.navsemaine { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem; margin-top: 1rem; }
+.navsemaine a { font-weight: 600; color: var(--navy); text-underline-offset: 3px; }
+.navsemaine a:hover { color: var(--orange-fonce); }
+
+/* 2. Outils (filtres) ------------------------------------ */
+.planning-corps { padding: 1.5rem 5% 2.5rem; background: var(--gris); }
+.planning-outils { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; }
+.planning-corps .filtres { margin-top: 0; }
+.case { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; }
+.case input { width: 1.1rem; height: 1.1rem; accent-color: var(--orange); }
+.planning-corps .filtres__compteur { text-align: center; }
+
+/* 3. Jours et cartes ------------------------------------- */
+.jour { max-width: 1100px; margin: 1.75rem auto 0; }
+.jour__titre {
+    margin-bottom: .9rem;
+    padding-left: .75rem;
+    border-left: 5px solid var(--orange);
+    font-size: 1.3rem;
+}
+.cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+
+.carte-cours {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-top: 5px solid var(--navy-clair);
+    border-radius: var(--rayon);
+}
+.carte-cours--yoga { border-top-color: #4ade80; }
+.carte-cours--musculation { border-top-color: #f5b400; }
+.carte-cours--cardio { border-top-color: #4f6fa8; }
+
+.carte-cours__heure { font-size: 1.5rem; font-weight: 700; color: var(--orange-fonce); }
+.carte-cours h3 { font-family: var(--police-texte); font-size: 1.15rem; }
+.carte-cours__coach { color: var(--texte-discret); }
+.carte-cours__places { margin-top: .5rem; font-size: .9rem; font-weight: 600; }
+
+.jauge { height: 8px; margin: .25rem 0 .9rem; overflow: hidden; background: var(--bordure); border-radius: 999px; }
+.jauge span { display: block; height: 100%; background: #16a34a; border-radius: 999px; }
+.jauge .jauge--pleine { background: #dc2626; }
+
+.carte-cours form, .carte-cours .btn { margin-top: auto; }
+.carte-cours .btn { width: 100%; cursor: pointer; font: inherit; font-weight: 600; }
+
+/* 4. États ----------------------------------------------- */
+.etat { margin-top: auto; padding: .6rem; border-radius: 8px; background: var(--gris); text-align: center; font-weight: 600; color: var(--texte-discret); }
+.etat--ok { background: #dcfce7; color: #14532d; }
+.etat--complet { background: #fee2e2; color: #991b1b; }
+
+.planning-vide { max-width: 1100px; margin: 2rem auto 0; text-align: center; color: var(--texte-discret); }
+
+/* 5. Mes réservations ------------------------------------ */
+.mes-resas { max-width: 900px; margin: 0 auto; padding: 3rem 5%; }
+.mes-resas h2 { margin-bottom: 1rem; font-size: clamp(1.4rem, 3vw, 1.8rem); text-align: center; }
+.mes-resas__vide { text-align: center; color: var(--texte-discret); }
+.mes-resas__vide a { color: var(--navy); font-weight: 600; }
+
+.liste-resas { list-style: none; }
+.liste-resas li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .6rem;
+    padding: .85rem 1.1rem;
+    background: var(--gris);
+    border-radius: 8px;
+}
+.btn-annuler {
+    padding: .4rem 1rem;
+    border: 2px solid #dc2626;
+    border-radius: 8px;
+    background: var(--blanc);
+    color: #b91c1c;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-annuler:hover { background: #fee2e2; }
+
+/* 6. Responsive ------------------------------------------ */
+@media (max-width: 600px) {
+    .planning-corps { padding-inline: 4%; }
+    .cartes { grid-template-columns: 1fr; }
+}

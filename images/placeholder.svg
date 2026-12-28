@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Image à ajouter">
+  <rect width="600" height="800" fill="#2d4466"/>
+  <circle cx="300" cy="300" r="90" fill="#182333"/>
+  <path d="M120 720c0-110 80-190 180-190s180 80 180 190z" fill="#182333"/>
+  <text x="300" y="780" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#c7d4ea">Image à ajouter</text>
+</svg>

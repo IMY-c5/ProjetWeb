@@ -1,0 +1,136 @@
+/* =========================================================
+   FITZONE : souscription et reçu
+   1. Tunnel  2. Récapitulatif  3. Carte  4. Reçu  5. Responsive
+   ========================================================= */
+
+/* 1. Tunnel ---------------------------------------------- */
+.tunnel {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 440px);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* 2. Récapitulatif --------------------------------------- */
+.recap { background: var(--navy); color: var(--blanc); border-color: var(--navy); }
+.recap h2 { font-size: 1.1rem; letter-spacing: .08em; text-transform: uppercase; color: #cbd5e1; }
+
+.recap__formule {
+    margin-top: .75rem;
+    font-family: var(--police-titre);
+    font-size: 1.8rem;
+    color: var(--blanc);
+}
+.recap__prix {
+    font-family: var(--police-titre);
+    font-size: 2.4rem;
+    line-height: 1.1;
+    color: var(--orange);
+}
+.recap__duree { margin-top: .25rem; color: #cbd5e1; }
+
+.recap .alerte { margin: 1.25rem 0 0; }
+
+.recap__dates {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--navy-clair);
+}
+.recap__dates div { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; }
+.recap__dates dt { color: #cbd5e1; }
+.recap__dates dd { font-weight: 600; }
+
+.recap__pied { margin-top: 1.25rem; font-size: .95rem; }
+.recap__pied a { color: var(--orange); font-weight: 600; }
+
+/* 3. Carte ----------------------------------------------- */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+#carte { font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.champ-compte__aide.est-valide { color: #15803d; font-weight: 600; }
+
+/* 4. Reçu ------------------------------------------------ */
+.recu__pastille {
+    display: grid;
+    place-content: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.recu { margin: 1.5rem 0; }
+.recu div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .7rem 0;
+    border-bottom: 1px solid var(--bordure);
+}
+.recu div:last-child { border-bottom: 0; }
+.recu dt { color: var(--texte-discret); }
+.recu dd { font-weight: 600; text-align: right; }
+.recu__montant { font-family: var(--police-titre); font-size: 1.3rem; color: var(--orange); }
+
+.carte-compte__pied .btn { display: inline-block; }
+
+/* 5. Responsive ------------------------------------------ */
+@media (max-width: 860px) {
+    .tunnel { grid-template-columns: minmax(0, 440px); }
+}
+@media (max-width: 420px) {
+    .duo { grid-template-columns: 1fr; }
+}
+
+/* 6. Paiement par prestataire ---------------------------- */
+.rassurance {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--bordure);
+    list-style: none;
+    font-size: .9rem;
+    color: var(--texte-discret);
+}
+.rassurance li { padding: .3rem 0 .3rem 1.4rem; position: relative; }
+.rassurance li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #15803d;
+    font-weight: 700;
+}
+
+/* 7. Espace du membre ------------------------------------ */
+.tunnel--compte { grid-template-columns: minmax(0, 320px) minmax(0, 520px); }
+.recap__unite { font-size: 1.2rem; font-weight: 400; }
+
+.sous-titre {
+    margin: 1.75rem 0 .75rem;
+    font-size: .85rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--texte-discret);
+}
+.carte-compte > .sous-titre:first-of-type { margin-top: 1.25rem; }
+
+.historique { list-style: none; }
+.historique li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .5rem .9rem;
+    padding: .75rem 0;
+    border-bottom: 1px solid var(--bordure);
+}
+.historique li:last-child { border-bottom: 0; }
+.historique__titre { font-weight: 600; }
+.historique__detail { flex: 1 1 auto; font-size: .92rem; color: var(--texte-discret); }
+.historique__lien { font-weight: 600; color: var(--navy); white-space: nowrap; }
+
+@media (max-width: 900px) {
+    .tunnel--compte { grid-template-columns: minmax(0, 520px); }
+}

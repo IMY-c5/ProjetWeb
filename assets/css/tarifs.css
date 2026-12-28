@@ -1,0 +1,83 @@
+/* =========================================================
+   FITZONE : styles de la page Tarifs
+   1. Titre  2. Bascule d'affichage  3. Avantages
+   4. Tableau comparatif  5. FAQ  6. Responsive
+   ========================================================= */
+
+.bloc { padding: 3.5rem 5%; text-align: center; }
+.bloc--gris { background: var(--gris); }
+.bloc h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.bloc__intro { margin-top: .75rem; color: var(--texte-discret); }
+
+/* 1. Titre ----------------------------------------------- */
+.tarifs-titre { padding: 3.5rem 5% 0; background: var(--gris); text-align: center; }
+.tarifs-titre h1 { font-size: clamp(2rem, 5vw, 3rem); }
+
+/* 2. Bascule : prix total / prix par mois ---------------- */
+.bascule { display: inline-flex; gap: .4rem; margin-top: 1.5rem; padding: .3rem; background: var(--blanc); border: 1px solid var(--bordure); border-radius: 999px; }
+.bascule button {
+    padding: .45rem 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--navy);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.bascule button:hover { background: var(--gris); }
+.bascule button.is-active { background: var(--navy); color: var(--blanc); }
+
+/* 3. Avantages dans les cartes ---------------------------- */
+.plan__economie { color: #15803d; font-weight: 600; font-size: .95rem; }
+.plan__avantages { margin: 1rem 0 1.5rem; padding: 1rem 0 0; border-top: 1px solid var(--bordure); list-style: none; text-align: left; }
+.plan__avantages li { position: relative; padding: .3rem 0 .3rem 1.75rem; font-size: .95rem; }
+.plan__avantages li::before, .oui::before {
+    content: "";
+    position: absolute;
+    left: .35rem;
+    top: .55rem;
+    width: .4rem;
+    height: .75rem;
+    border: solid var(--orange);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+/* 4. Tableau comparatif ----------------------------------- */
+.table-scroll { margin-top: 1.5rem; overflow-x: auto; }
+.table-comparatif {
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+    border-collapse: collapse;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+}
+.table-comparatif thead th { padding: .9rem 1rem; background: var(--navy); color: var(--blanc); }
+.table-comparatif thead th.est-mis-en-avant { color: var(--orange); }
+.table-comparatif th[scope="row"], .table-comparatif thead th:first-child { text-align: left; }
+.table-comparatif th[scope="row"] { padding: .85rem 1rem; border-bottom: 1px solid var(--bordure); font-weight: 500; }
+.table-comparatif td { padding: .85rem 1rem; border-bottom: 1px solid var(--bordure); }
+.table-comparatif tbody tr:nth-child(even) { background: var(--gris); }
+
+.oui { position: relative; display: inline-block; width: 1.5rem; height: 1.5rem; }
+.oui::before { left: .5rem; top: .15rem; }
+.non { color: #9ca3af; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 5. FAQ --------------------------------------------------- */
+.faq { max-width: 760px; margin: 2rem auto 0; text-align: left; }
+.faq details { margin-bottom: .75rem; background: var(--blanc); border: 1px solid var(--bordure); border-radius: 8px; }
+.faq summary { padding: 1rem 1.25rem; font-weight: 600; cursor: pointer; }
+.faq details[open] summary { color: var(--orange); }
+.faq details p { padding: 0 1.25rem 1.1rem; color: var(--texte-discret); }
+
+/* 6. Responsive ------------------------------------------- */
+@media (max-width: 600px) {
+    .bloc { padding: 2.5rem 4%; }
+    .table-comparatif { min-width: 560px; }
+}

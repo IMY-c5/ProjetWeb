@@ -1,0 +1,129 @@
+/* =========================================================
+   FITZONE : mise en page commune des pages d'administration
+   1. En-tête  2. Menu latéral  3. Contenu  4. Formulaires
+   5. Tableaux  6. Boutons  7. Responsive
+   ========================================================= */
+
+/* 1. En-tête --------------------------------------------- */
+.header__etiquette { font-size: .95rem; font-weight: 600; letter-spacing: .12em; color: #cbd5e1; }
+
+/* 2. Menu latéral ---------------------------------------- */
+.admin { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - 72px); }
+
+.admin__menu { background: var(--navy); border-top: 1px solid var(--navy-clair); }
+.admin__menu ul { list-style: none; padding: 1rem 0; }
+.admin__menu a {
+    display: block;
+    padding: .9rem 1.5rem;
+    color: var(--blanc);
+    font-size: 1.05rem;
+    text-decoration: none;
+    border-left: 4px solid transparent;
+}
+.admin__menu a:hover { background: var(--navy-clair); }
+.admin__menu a.is-active { background: var(--orange); color: var(--navy); font-weight: 600; border-left-color: var(--blanc); }
+.admin__deconnexion { margin-top: 1rem; color: #cbd5e1; }
+
+/* 3. Contenu --------------------------------------------- */
+.admin__contenu { min-width: 0; padding: 2rem 4%; background: var(--gris); }
+.admin__contenu h1 { margin-bottom: 1.25rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.admin__contenu .alerte { margin: 0 0 1.25rem; }
+
+.carte-admin {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+}
+.carte-admin h2 { margin-bottom: 1rem; font-size: 1.3rem; }
+
+/* 4. Formulaires ----------------------------------------- */
+.formulaire-cours { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem 1.25rem; align-items: start; }
+
+.champ label { display: block; margin-bottom: .3rem; font-weight: 600; font-size: .95rem; }
+.champ input, .champ select, .recherche input {
+    width: 100%;
+    padding: .6rem .75rem;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+    background: var(--blanc);
+    color: var(--texte);
+    font: inherit;
+}
+.champ--erreur input, .champ--erreur select { border: 2px solid #dc2626; }
+.champ__erreur { margin-top: .3rem; font-size: .88rem; font-weight: 600; color: #b91c1c; }
+.champ__aide { margin-top: .3rem; font-size: .85rem; color: var(--texte-discret); }
+
+.formulaire-cours__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.formulaire-cours .btn { cursor: pointer; font: inherit; font-weight: 600; }
+.lien-annuler { color: var(--navy); font-weight: 600; }
+
+/* 5. Tableaux -------------------------------------------- */
+.outils-liste { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.outils-liste .filtres { margin-top: 0; justify-content: flex-start; }
+a.filtre { display: inline-block; text-decoration: none; }
+.recherche { flex: 1 1 240px; max-width: 340px; }
+
+.table-scroll { position: relative; margin-top: .75rem; overflow-x: auto; }
+.table-admin { width: 100%; border-collapse: collapse; text-align: left; }
+.table-admin th { padding: .85rem 1rem; background: var(--navy); color: var(--blanc); white-space: nowrap; }
+.table-admin td { padding: .8rem 1rem; border-bottom: 1px solid var(--bordure); vertical-align: middle; }
+.table-admin tbody tr:hover { background: #fff7ed; }
+.table-admin tr.en-modification { background: #ffedd5; }
+.table-admin .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.liste-vide { padding: 1.5rem 0 .5rem; text-align: center; color: var(--texte-discret); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 6. Petits boutons -------------------------------------- */
+.btn-petit {
+    display: inline-block;
+    padding: .35rem .9rem;
+    border: 2px solid var(--navy);
+    border-radius: 8px;
+    background: var(--blanc);
+    color: var(--navy);
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn-petit:hover { background: var(--bordure); }
+.btn-petit--danger { border-color: #dc2626; color: #b91c1c; }
+.btn-petit--danger:hover { background: #fee2e2; }
+.form-supprimer { display: inline; }
+
+/* 7. Responsive ------------------------------------------ */
+@media (max-width: 900px) {
+    /* minmax(0, 1fr) : sans cela, le menu élargirait toute la grille */
+    .admin { grid-template-columns: minmax(0, 1fr); }
+
+    /* Le menu passe au-dessus du contenu et va à la ligne.
+       Il défilait horizontalement : sur un iPhone SE on ne voyait que deux
+       entrées sur sept, et rien n'indiquait qu'il y en avait d'autres. */
+    .admin__menu ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .3rem .4rem;
+        padding: .6rem 3% .8rem;
+        overflow-x: visible;
+    }
+    .admin__menu a {
+        white-space: nowrap;
+        padding: .6rem .9rem;
+        border-left: 0;
+        border-bottom: 0;
+        border-radius: 6px;
+    }
+    /* L'entrée courante garde la pastille orange déjà définie plus haut ;
+       le border-left: 0 ci-dessus suffit à retirer le liseré latéral. */
+    .admin__deconnexion { margin-top: 0; }
+}
+@media (max-width: 600px) {
+    .admin__contenu { padding: 1.5rem 3%; }
+    .carte-admin { padding: 1.1rem; }
+    .table-admin { min-width: 640px; }
+    .admin__menu a { padding: .5rem .8rem; font-size: .95rem; }
+}
+

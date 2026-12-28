@@ -1,0 +1,4 @@
+/* Styles propres à la page Cours (administration). L'essentiel est dans admin.css. */
+
+.table-admin td:first-child { font-weight: 600; }
+.table-admin .etiquette--complet { margin-left: 0; white-space: nowrap; }

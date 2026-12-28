@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------
+#  FITZONE — fichiers que Git doit ignorer
+#  Renommer ce fichier en .gitignore (avec le point devant)
+# ---------------------------------------------------------------
+
+# Identifiants : ne partent jamais sur le dépôt.
+# Les modèles config.example.php et stripe-config.example.php, eux, sont suivis.
+database/config.php
+include/stripe-config.php
+
+# Fichiers de diagnostic temporaires : à supprimer du projet rendu.
+test-stripe.php
+verif-fichiers.php
+
+# Fichiers créés par Windows et macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Fichiers d'éditeurs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dépendances, si vous en ajoutez un jour
+/vendor/
+/node_modules/
+
+# Archives de travail : le dépôt remplace les zips
+*.zip

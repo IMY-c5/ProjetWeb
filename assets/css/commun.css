@@ -1,0 +1,214 @@
+/* =========================================================
+   FITZONE : styles communs à toutes les pages
+   1. Variables  2. Base  3. En-tête  4. Boutons
+   5. Pied de page  6. Composants partagés  7. Responsive
+   ========================================================= */
+
+/* 1. Variables ------------------------------------------- */
+:root {
+    --navy: #182333;
+    --navy-clair: #2d4466;
+    --orange: #f97316;
+    --orange-fonce: #ea6a0a;
+    --gris: #f4f5f7;
+    --bordure: #e1e5ea;
+    --texte: #111827;
+    --texte-discret: #4b5563;
+    --blanc: #ffffff;
+
+    --police-titre: "Poppins", Arial, sans-serif;
+    --police-texte: "Inter", Arial, sans-serif;
+    --rayon: 12px;
+}
+
+/* 2. Base ------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--police-texte);
+    line-height: 1.6;
+    color: var(--texte);
+    background: var(--blanc);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--police-titre); line-height: 1.2; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: .5rem 1rem;
+    background: var(--blanc);
+    color: var(--navy);
+    border-radius: 6px;
+}
+.skip-link:focus { top: 1rem; }
+
+.alerte {
+    margin: 1.5rem 5% 0;
+    padding: 1rem 1.25rem;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-left: 5px solid #dc2626;
+    border-radius: 8px;
+    color: #7f1d1d;
+}
+
+/* 3. En-tête et navigation ------------------------------- */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    padding: 0 5%;
+    background: var(--navy);
+    color: var(--blanc);
+}
+.header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+
+.logo {
+    font-size: 1.75rem;
+    letter-spacing: .04em;
+    color: var(--orange);
+    text-decoration: none;
+}
+
+.nav ul { display: flex; gap: 2.5rem; list-style: none; }
+.nav a {
+    padding-block: .25rem;
+    border-bottom: 2px solid transparent;
+    color: var(--blanc);
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+.nav a:hover { border-bottom-color: var(--blanc); }
+.nav a.is-active { color: var(--orange); border-bottom-color: var(--orange); }
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: .6rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+.nav-toggle__bar { width: 26px; height: 3px; background: var(--blanc); border-radius: 2px; }
+
+/* 4. Boutons --------------------------------------------- */
+.btn {
+    display: inline-block;
+    padding: .75rem 1.5rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .2s;
+}
+.btn--primary { background: var(--orange); color: var(--navy); }
+.btn--primary:hover { background: var(--orange-fonce); }
+.btn--dark { background: var(--navy); color: var(--blanc); }
+.btn--dark:hover { background: var(--navy-clair); }
+
+/* 5. Pied de page ---------------------------------------- */
+.footer {
+    padding: 2.5rem 5%;
+    background: var(--navy);
+    color: var(--blanc);
+    text-align: center;
+}
+.footer p, .footer address { margin-bottom: .75rem; font-style: normal; }
+.footer__logo { font-size: 1.75rem; letter-spacing: .04em; color: var(--orange); }
+.footer__copy { margin: 1.5rem 0 0; font-size: .9rem; color: #cbd5e1; }
+
+.footer table {
+    width: 100%;
+    max-width: 420px;
+    margin: 1.25rem auto 0;
+    border-collapse: collapse;
+    background: var(--blanc);
+    color: var(--navy);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.footer caption { padding-bottom: .5rem; font-weight: 600; color: var(--blanc); }
+.footer th { padding: .5rem; background: var(--orange); color: var(--navy); }
+.footer td { padding: .45rem; border-bottom: 1px solid var(--bordure); }
+
+/* 6. Composants partagés (accueil, planning) -------------- */
+
+.badge {
+    display: inline-block;
+    padding: .2rem 1.25rem;
+    border-radius: 999px;
+    background: var(--navy-clair);
+    color: var(--blanc);
+    font-size: .85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge--yoga { background: #4ade80; color: var(--navy); }
+.badge--musculation { background: #f5b400; color: var(--navy); }
+.badge--cardio { background: #4f6fa8; color: var(--blanc); }
+
+.filtres { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; }
+.filtre {
+    padding: .5rem 1.25rem;
+    border: 2px solid var(--navy);
+    border-radius: 999px;
+    background: var(--blanc);
+    color: var(--navy);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.filtre:hover { background: var(--bordure); }
+.filtre.is-active { background: var(--navy); color: var(--blanc); }
+.filtres__compteur { margin-top: .75rem; font-size: .9rem; color: var(--texte-discret); }
+
+.etiquette {
+    display: inline-block;
+    margin-left: .5rem;
+    padding: .1rem .6rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+}
+.etiquette--complet { background: #fee2e2; color: #991b1b; }
+
+/* Variantes du message d'alerte */
+.alerte--succes { background: #f0fdf4; border-color: #86efac; border-left-color: #16a34a; color: #14532d; }
+.alerte--info { background: #eff6ff; border-color: #93c5fd; border-left-color: #2563eb; color: #1e3a8a; }
+
+/* 7. Responsive ------------------------------------------ */
+@media (max-width: 800px) {
+    .nav-toggle { display: flex; }
+    .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        background: var(--navy);
+        border-top: 1px solid var(--navy-clair);
+    }
+    .nav.is-open { display: block; }
+    .nav ul { flex-direction: column; gap: 0; padding: .5rem 5% 1rem; }
+    .nav a { display: block; padding-block: .85rem; font-size: 1.15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+}
