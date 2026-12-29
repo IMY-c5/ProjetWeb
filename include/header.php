@@ -17,7 +17,11 @@ $menu = [
     'tarifs'   => ['Tarifs',   'tarifs.php'],
 ];
 if (est_connecte()) {
-    $menu['dashboard']   = ['Dashboard',    'dashboard.php'];
+    if (est_admin()) {
+        $menu['dashboard'] = ['Dashboard',  'dashboard.php'];
+    } else {
+        $menu['compte']    = ['Mon compte', 'mon-compte.php'];
+    }
     $menu['deconnexion'] = ['Déconnexion',  'logout.php'];
 } else {
     $menu['connexion']   = ['Connexion',    'connexion.php'];
